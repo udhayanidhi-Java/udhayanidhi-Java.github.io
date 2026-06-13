@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Udhayanidhi D | Java Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0f1e;
+      --surface: #111827;
+      --card: #151d2e;
+      --border: #1e2d45;
+      --accent: #3b82f6;
+      --accent2: #06b6d4;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --tag-bg: #1e3a5f;
+      --tag-text: #93c5fd;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem; color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem; color: var(--accent2);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 520px; margin: 0 auto 32px;
+    }
+    .hero-links {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn {
+      padding: 11px 26px; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+    .btn-ghost {
+      border: 1px solid var(--border); color: var(--text);
+      background: transparent;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* SECTIONS */
+    section { padding: 80px 20px; max-width: 860px; margin: 0 auto; }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; color: var(--accent);
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 1.8rem; font-weight: 700;
+      margin-bottom: 40px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* SKILLS */
+    .skills-grid { display: flex; flex-direction: column; gap: 16px; }
+    .skill-row { display: flex; align-items: flex-start; gap: 16px; }
+    .skill-category {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; color: var(--muted);
+      min-width: 90px; padding-top: 6px;
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--tag-bg); color: var(--tag-text);
+      padding: 5px 14px; border-radius: 6px;
+      font-size: 0.83rem; font-weight: 500;
+    }
+
+    /* EXPERIENCE */
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+      position: relative; overflow: hidden;
+    }
+    .exp-card::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2));
+    }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .exp-title { font-size: 1.05rem; font-weight: 700; }
+    .exp-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; color: var(--accent2);
+      background: rgba(6,182,212,0.1);
+      padding: 4px 10px; border-radius: 20px;
+    }
+    .exp-company { color: var(--accent); font-size: 0.9rem; margin-bottom: 16px; }
+    .exp-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .exp-list li {
+      color: var(--muted); font-size: 0.92rem;
+      padding-left: 18px; position: relative;
+    }
+    .exp-list li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--accent); font-size: 0.85rem;
+    }
+
+    /* PROJECTS */
+    .projects-grid { display: flex; flex-direction: column; gap: 24px; }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .project-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .project-name { font-size: 1.1rem; font-weight: 700; }
+    .project-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; color: var(--accent);
+      text-decoration: none; border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .project-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .stack-tag {
+      background: rgba(59,130,246,0.1); color: var(--accent);
+      padding: 3px 10px; border-radius: 5px;
+      font-size: 0.78rem; font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .project-points { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .project-points li {
+      color: var(--muted); font-size: 0.91rem;
+      padding-left: 18px; position: relative;
+    }
+    .project-points li::before {
+      content: '▸'; position: absolute; left: 0;
+      color: var(--accent2);
+    }
+
+    /* EDUCATION */
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .edu-degree { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .edu-college { color: var(--muted); font-size: 0.9rem; }
+    .edu-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem; color: var(--accent2); text-align: right;
+    }
+    .edu-cgpa {
+      font-size: 1.6rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* CONTACT */
+    .contact-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+    .contact-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px 24px;
+      text-decoration: none; color: var(--text);
+      display: flex; align-items: center; gap: 12px;
+      flex: 1; min-width: 200px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .contact-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .contact-icon { font-size: 1.3rem; }
+    .contact-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 2px; }
+    .contact-value { font-size: 0.88rem; font-weight: 500; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 16px; }
+      .skill-row { flex-direction: column; gap: 8px; }
+      .skill-category { min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">UD.java</div>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="hero-tag">// Java Full Stack Developer</p>
+      <h1>Udhayanidhi <span>D</span></h1>
+      <p class="hero-sub">Engineering graduate passionate about Java development, backend systems, and building responsive web experiences.</p>
+      <div class="hero-links">
+        <a href="https://github.com/udhayanidhi-Java" target="_blank" class="btn btn-primary">
+          ⭐ GitHub Profile
+        </a>
+        <a href="#projects" class="btn btn-ghost">View Projects</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">// 01</p>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <span class="skill-category">Frontend</span>
+        <div class="skill-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React.js</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-category">Backend</span>
+        <div class="skill-tags">
+          <span class="tag">Core Java</span>
+          <span class="tag">OOP Concepts</span>
+          <span class="tag">Servlet</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-category">Database</span>
+        <div class="skill-tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">JDBC</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="skill-category">Tools</span>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">// 02</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-card">
+      <div class="exp-header">
+        <span class="exp-title">Java Full Stack Developer Intern</span>
+        <span class="exp-date">Jan 2026 – May 2026</span>
+      </div>
+      <p class="exp-company">JSpiders</p>
+      <ul class="exp-list">
+        <li>HTML & CSS → frontend web pages with structured, styled interfaces</li>
+        <li>Core Java & OOP Concepts → backend logic with inheritance, encapsulation, polymorphism</li>
+        <li>JDBC & Servlet → database connectivity and server-side request handling</li>
+        <li>Git & GitHub → version control and repository collaboration</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">// 03</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-name">Student Management System</span>
+          <a href="https://github.com/udhayanidhi-Java" target="_blank" class="project-link">↗ GitHub</a>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">JDBC</span>
+          <span class="stack-tag">PostgreSQL</span>
+        </div>
+        <ul class="project-points">
+          <li>Built with Java, JDBC, and PostgreSQL with full CRUD operations</li>
+          <li>Connected Java application to PostgreSQL database using JDBC for efficient data management</li>
+          <li>Designed database schema to store and manage student records like name, ID, and grades</li>
+          <li>Handled SQL queries and exceptions to ensure smooth and reliable application performance</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-name">KnightBite — Food Web App</span>
+          <a href="https://github.com/udhayanidhi-Java" target="_blank" class="project-link">↗ GitHub</a>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">HTML</span>
+          <span class="stack-tag">CSS</span>
+          <span class="stack-tag">JavaScript</span>
+        </div>
+        <ul class="project-points">
+          <li>Built a mobile-responsive food web app that adapts across mobile, tablet, and desktop</li>
+          <li>Designed a fully responsive UI using CSS Flexbox and Grid for clean structured layouts</li>
+          <li>Implemented interactive features using JavaScript to enhance user experience</li>
+          <li>Focused on smooth navigation and fast-loading interface for end users</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">// 04</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-card">
+      <div>
+        <p class="edu-degree">BE – Electrical & Electronics Engineering</p>
+        <p class="edu-college">2022 – 2026</p>
+      </div>
+      <div class="edu-year">
+        <p class="edu-cgpa">7.8</p>
+        <p>CGPA</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">// 05</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <a href="mailto:udhayanidhi1903@gmail.com" class="contact-item">
+        <span class="contact-icon">✉</span>
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-value">udhayanidhi1903@gmail.com</p>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/udhayanidhi-d" target="_blank" class="contact-item">
+        <span class="contact-icon">💼</span>
+        <div>
+          <p class="contact-label">LinkedIn</p>
+          <p class="contact-value">linkedin.com/udhayanidhi-d</p>
+        </div>
+      </a>
+      <a href="https://github.com/udhayanidhi-Java" target="_blank" class="contact-item">
+        <span class="contact-icon">⭐</span>
+        <div>
+          <p class="contact-label">GitHub</p>
+          <p class="contact-value">github.com/udhayanidhi-Java</p>
+        </div>
+      </a>
+      <a href="tel:+918680013275" class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div>
+          <p class="contact-label">Phone</p>
+          <p class="contact-value">+91 8680013275</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built by Udhayanidhi D · Java Developer · 2026</p>
+  </footer>
+
+</body>
+</html>
